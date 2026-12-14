@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SemiGloss 3D — Protected Access Portal</title>
+  <meta name="description" content="Password-protected public portal for SemiGloss 3D: interactive 360-degree TSMC N2/A16 GAAFET structure, full-loop co-fabrication, and Core vs. I/O explorer." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0d5c8f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d5c8f'/%3E%3Crect x='14' y='16' width='36' height='7' rx='3.5' fill='%23ffffff'/%3E%3Crect x='14' y='28.5' width='36' height='7' rx='3.5' fill='%23e8b53a'/%3E%3Crect x='14' y='41' width='36' height='7' rx='3.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-base: #eef2f7;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --border: #d0dae6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0d5c8f;
+      --accent-hover: #09456d;
+      --accent-soft: #e0f0fa;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --bar-bg: #0f172a;
+      --bar-border: #1e293b;
+      --bar-text: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-base);
+      overflow: hidden;
+    }
+
+    /* Cleanroom Passcode Gate */
+    #gate-screen {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(13, 92, 143, 0.10), transparent 46%),
+        radial-gradient(circle at 84% 82%, rgba(194, 89, 10, 0.08), transparent 44%),
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      overflow-y: auto;
+    }
+
+    #gate-screen[hidden] {
+      display: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(15, 23, 42, 0.05);
+      padding: 28px 28px 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .gate-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .gate-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      flex: 0 0 42px;
+      box-shadow: 0 4px 12px rgba(13, 92, 143, 0.22);
+    }
+
+    .gate-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .gate-subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .gate-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 16px 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .version-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .ver-option {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-main);
+      border-radius: 9px;
+      padding: 9px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ver-option:hover {
+      border-color: #94a3b8;
+      background: #ffffff;
+    }
+
+    .ver-option.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .ver-option strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ver-option span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ver-option.is-selected span {
+      color: #0b4a73;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pass-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 72px 0 14px;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .pass-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 92, 143, 0.16);
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .pass-toggle:hover {
+      color: var(--text-main);
+      background: #f1f5f9;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .unlock-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .unlock-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .unlock-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .gate-status {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .gate-status.is-error {
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .gate-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #64748b;
+      text-align: center;
+    }
+
+    /* Unlocked Portal Shell */
+    #portal-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    #portal-shell[hidden] {
+      display: none;
+    }
+
+    .portal-bar {
+      flex: 0 0 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 12px;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-border);
+      color: var(--bar-text);
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .portal-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .portal-pill-title {
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .portal-pill-badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      white-space: nowrap;
+    }
+
+    .portal-versions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px;
+      border-radius: 7px;
+    }
+
+    .portal-ver-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .portal-ver-btn:hover:not(:disabled) {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .portal-ver-btn.is-active {
+      background: #0d5c8f;
+      color: #ffffff;
+    }
+
+    .portal-ver-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .portal-lock-btn {
+      appearance: none;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f1f5f9;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .portal-lock-btn:hover {
+      background: #334155;
+    }
+
+    #app-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      height: calc(100dvh - 34px);
+      border: 0;
+      display: block;
+      background: #eef2f7;
+    }
+
+    @media (max-width: 640px) {
+      .gate-card {
+        padding: 22px 18px 18px;
+      }
+      .portal-pill-badge {
+        display: none;
+      }
+      .portal-pill-title {
+        font-size: 11.5px;
+      }
+      .portal-ver-btn {
+        padding: 3px 6px;
+        font-size: 11px;
+      }
+      .portal-lock-btn {
+        padding: 3px 7px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="gate-screen" aria-label="SemiGloss 3D Passcode Verification">
+    <section class="gate-card">
+      <div class="gate-brand">
+        <svg class="gate-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0d5c8f"/>
+          <rect x="14" y="16" width="36" height="7" rx="3.5" fill="#ffffff"/>
+          <rect x="14" y="28.5" width="36" height="7" rx="3.5" fill="#e8b53a"/>
+          <rect x="14" y="41" width="36" height="7" rx="3.5" fill="#ffffff"/>
+        </svg>
+        <div>
+          <h1 class="gate-title">SemiGloss 3D</h1>
+          <p class="gate-subtitle">TSMC N2 / A16 GAAFET Interactive Explorer</p>
+        </div>
+      </div>
+
+      <div class="gate-divider"></div>
+
+      <form id="unlock-form" autocomplete="off">
+        <span class="field-label">Select Release</span>
+        <div class="version-grid" role="radiogroup" aria-label="SemiGloss 3D Release">
+          <button type="button" class="ver-option is-selected" data-ver="v3" aria-pressed="true">
+            <strong>v3.0</strong>
+            <span>Full Loop &amp; I/O</span>
+          </button>
+          <button type="button" class="ver-option" data-ver="v2" aria-pressed="false">
+            <strong>v2.0</strong>
+            <span>CIP &amp; 3-Foundry</span>
+          </button>
+          <button type="button" class="ver-option" data-ver="v1" aria-pressed="false">
+            <strong>v1.0</strong>
+            <span>8-ROI Baseline</span>
+          </button>
+        </div>
+
+        <label class="field-label" for="passcode-input">Access Passcode</label>
+        <div class="pass-wrap">
+          <input
+            id="passcode-input"
+            class="pass-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Enter passcode"
+            required
+            autofocus
+          />
+          <button type="button" id="btn-toggle-vis" class="pass-toggle" aria-label="Show or hide passcode">Show</button>
+        </div>
+
+        <button type="submit" id="btn-unlock" class="unlock-btn">Unlock &amp; Decrypt Explorer</button>
+      </form>
+
+      <div id="gate-status" class="gate-status" role="status" aria-live="polite"></div>
+
+      <footer class="gate-footer">
+        Payloads are encrypted at rest with client-side AES-256-GCM and PBKDF2-SHA256 (300,000 iterations).
+        Decryption executes locally inside your browser session.
+      </footer>
+    </section>
+  </main>
+
+  <section id="portal-shell" hidden aria-label="Unlocked SemiGloss 3D Workspace">
+    <header class="portal-bar">
+      <div class="portal-left">
+        <span class="portal-pill-title">SemiGloss 3D</span>
+        <span class="portal-pill-badge">AES-256-GCM Unlocked</span>
+      </div>
+      <nav class="portal-versions" aria-label="Switch SemiGloss 3D Release">
+        <button type="button" id="bar-ver-v3" class="portal-ver-btn is-active" data-bar-ver="v3">v3.0 Full Loop</button>
+        <button type="button" id="bar-ver-v2" class="portal-ver-btn" data-bar-ver="v2">v2.0 CIP</button>
+        <button type="button" id="bar-ver-v1" class="portal-ver-btn" data-bar-ver="v1">v1.0 Baseline</button>
+      </nav>
+      <button type="button" id="btn-lock-session" class="portal-lock-btn" title="Clear session and return to passcode gate">Lock</button>
+    </header>
+    <iframe id="app-frame" title="SemiGloss 3D Application Viewport" allow="fullscreen"></iframe>
+  </section>
+
+  <script>
+    (() => {
+      const VALID_VERSIONS = new Set(['v3', 'v2', 'v1']);
+      const payloadCache = new Map();
+      const decryptedCache = new Map();
+
+      let selectedVersion = 'v3';
+      let activePassphrase = null;
+      let busy = false;
+
+      const params = new URLSearchParams(window.location.search);
+      const queryVer = (params.get('v') || '').toLowerCase();
+      if (queryVer === '3' || queryVer === 'v3') selectedVersion = 'v3';
+      else if (queryVer === '2' || queryVer === 'v2') selectedVersion = 'v2';
+      else if (queryVer === '1' || queryVer === 'v1') selectedVersion = 'v1';
+
+      const gateScreen = document.getElementById('gate-screen');
+      const portalShell = document.getElementById('portal-shell');
+      const appFrame = document.getElementById('app-frame');
+      const form = document.getElementById('unlock-form');
+      const passInput = document.getElementById('passcode-input');
+      const toggleVisBtn = document.getElementById('btn-toggle-vis');
+      const unlockBtn = document.getElementById('btn-unlock');
+      const statusEl = document.getElementById('gate-status');
+      const lockBtn = document.getElementById('btn-lock-session');
+      const gateVerBtns = Array.from(document.querySelectorAll('[data-ver]'));
+      const barVerBtns = Array.from(document.querySelectorAll('[data-bar-ver]'));
+
+      function syncVersionButtons(ver) {
+        selectedVersion = VALID_VERSIONS.has(ver) ? ver : 'v3';
+        for (const btn of gateVerBtns) {
+          const on = btn.getAttribute('data-ver') === selectedVersion;
+          btn.classList.toggle('is-selected', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        for (const btn of barVerBtns) {
+          const on = btn.getAttribute('data-bar-ver') === selectedVersion;
+          btn.classList.toggle('is-active', on);
+        }
+      }
+
+      function setStatus(message, isError = false) {
+        statusEl.textContent = message;
+        statusEl.classList.toggle('is-error', isError);
+      }
+
+      function setBusy(state) {
+        busy = state;
+        unlockBtn.disabled = state;
+        for (const btn of barVerBtns) btn.disabled = state;
+      }
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+
+      async function gunzipToString(gzBytes) {
+        if (typeof DecompressionStream !== 'function') {
+          throw new Error('This browser does not support Web DecompressionStream (gzip).');
+        }
+        const ds = new DecompressionStream('gzip');
+        const stream = new Blob([gzBytes]).stream().pipeThrough(ds);
+        const decompressedBuffer = await new Response(stream).arrayBuffer();
+        return new TextDecoder('utf-8').decode(decompressedBuffer);
+      }
+
+      async function fetchEncryptedEnvelope(ver) {
+        if (payloadCache.has(ver)) return payloadCache.get(ver);
+        const res = await fetch(`./assets/${ver}.enc.json`, { cache: 'no-cache' });
+        if (!res.ok) {
+          throw new Error(`Unable to retrieve encrypted payload (${ver}, HTTP ${res.status}).`);
+        }
+        const data = await res.json();
+        payloadCache.set(ver, data);
+        return data;
+      }
+
+      async function decryptVersion(ver, passphrase) {
+        if (decryptedCache.has(ver)) return decryptedCache.get(ver);
+        if (!window.crypto || !window.crypto.subtle) {
+          throw new Error('WebCrypto subtle API requires a secure HTTPS or localhost origin.');
+        }
+
+        const env = await fetchEncryptedEnvelope(ver);
+        const enc = new TextEncoder();
+        const salt = b64ToBytes(env.salt);
+        const iv = b64ToBytes(env.iv);
+        const ct = b64ToBytes(env.ct);
+
+        const baseKey = await window.crypto.subtle.importKey(
+          'raw',
+          enc.encode(passphrase),
+          'PBKDF2',
+          false,
+          ['deriveKey']
+        );
+
+        const aesKey = await window.crypto.subtle.deriveKey(
+          {
+            name: 'PBKDF2',
+            salt,
+            iterations: env.iter,
+            hash: 'SHA-256',
+          },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+
+        let plainBuf;
+        try {
+          plainBuf = await window.crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv },
+            aesKey,
+            ct
+          );
+        } catch (_err) {
+          const authErr = new Error('AUTH_FAILED');
+          authErr.code = 'AUTH_FAILED';
+          throw authErr;
+        }
+
+        const plainBytes = new Uint8Array(plainBuf);
+        const html = env.enc === 'gzip+utf8'
+          ? await gunzipToString(plainBytes)
+          : new TextDecoder('utf-8').decode(plainBytes);
+
+        decryptedCache.set(ver, html);
+        return html;
+      }
+
+      function mountHtml(ver, html) {
+        syncVersionButtons(ver);
+        gateScreen.hidden = true;
+        portalShell.hidden = false;
+        appFrame.srcdoc = html;
+        try {
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set('v', ver.slice(1));
+          window.history.replaceState(null, '', nextUrl.toString());
+        } catch (_e) {
+          // Ignore history errors on restricted origins
+        }
+      }
+
+      async function openVersion(ver, passphrase, fromGate) {
+        if (busy) return;
+        setBusy(true);
+        if (fromGate) {
+          setStatus(`Deriving AES-256-GCM key and decrypting ${ver.toUpperCase()}…`, false);
+        }
+        try {
+          const html = await decryptVersion(ver, passphrase);
+          activePassphrase = passphrase;
+          passInput.value = '';
+          setStatus('');
+          mountHtml(ver, html);
+        } catch (err) {
+          if (err && err.code === 'AUTH_FAILED') {
+            setStatus('Incorrect passcode. Access denied.', true);
+            passInput.select();
+          } else {
+            setStatus(err && err.message ? err.message : 'Decryption error.', true);
+          }
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      function lockSession() {
+        activePassphrase = null;
+        decryptedCache.clear();
+        appFrame.srcdoc = '';
+        portalShell.hidden = true;
+        gateScreen.hidden = false;
+        passInput.value = '';
+        setStatus('Session locked.', false);
+        passInput.focus();
+      }
+
+      for (const btn of gateVerBtns) {
+        btn.addEventListener('click', () => syncVersionButtons(btn.getAttribute('data-ver')));
+      }
+
+      for (const btn of barVerBtns) {
+        btn.addEventListener('click', () => {
+          const targetVer = btn.getAttribute('data-bar-ver');
+          if (!activePassphrase || targetVer === selectedVersion) return;
+          openVersion(targetVer, activePassphrase, false);
+        });
+      }
+
+      toggleVisBtn.addEventListener('click', () => {
+        const show = passInput.type === 'password';
+        passInput.type = show ? 'text' : 'password';
+        toggleVisBtn.textContent = show ? 'Hide' : 'Show';
+        passInput.focus();
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const candidate = passInput.value.trim();
+        if (!candidate) {
+          setStatus('Please enter the access passcode.', true);
+          return;
+        }
+        openVersion(selectedVersion, candidate, true);
+      });
+
+      lockBtn.addEventListener('click', lockSession);
+
+      // Expose read-only state handle for automated QA (never exposes passphrase)
+      window.__SEMIGLOSS_PORTAL__ = {
+        get unlocked() { return !portalShell.hidden; },
+        get version() { return selectedVersion; },
+        get frame() { return appFrame; },
+      };
+
+      syncVersionButtons(selectedVersion);
+    })();
+  </script>
+</body>
+</html>
