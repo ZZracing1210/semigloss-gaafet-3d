@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xJkXVOwfJqyaSeQBb4NVNEWLxN9Slk58+ZjBZXmhFFA='; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b1522">
+<title>Team downloads · SemiGloss 3D V2</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:100%/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#edf6ff;background:#0a1320;color-scheme:dark}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:1.6rem 1rem;background:radial-gradient(ellipse at 50% 0%,#183652,transparent 70%)}
+main{width:min(100%,32.5rem);min-width:0}
+header,footer,.row,.title{display:flex;align-items:center}
+header{gap:.6rem;letter-spacing:-.035em;font-size:1.36rem;font-weight:640;margin:0 0 1.6rem}
+header b{color:#73e7db;font-weight:600}
+header small{margin-left:auto;font:500 .875rem ui-monospace,monospace;color:#abd6df;letter-spacing:0}
+article{border:1px solid #354d64;box-shadow:0 24px 80px #03091963;background:linear-gradient(155deg,#16283d,#0f1b2a);border-radius:1.25rem;padding:clamp(1.25rem,5vw,2.1rem)}
+h1{margin:0;font-size:clamp(1.65rem,5vw,2rem);line-height:1.2;letter-spacing:-.035em;font-weight:620}
+p{color:#bdcfe0;line-height:1.52;margin:.6rem 0 0}
+.row{gap:.85rem;padding:1.06rem 0;border-bottom:1px solid #2e435a}
+.row>svg{flex:none;color:#80e9d9}
+.row b{font-weight:590;display:block}
+.row small{font-size:.875rem;color:#afc4d9}
+.row span{flex:1;min-width:0}
+section{margin:1.4rem 0;border-top:1px solid #2e435a}
+form{margin-top:1.3rem}
+label{display:block;font-weight:550;margin-bottom:.45rem}
+input,button,a.btn{appearance:none;width:100%;font:inherit;display:block;border-radius:.58rem;padding:.79rem .9rem;border:1px solid transparent;min-height:3rem}
+input{color:inherit;background:#0a1624;border-color:#425c74;font-size:1.18rem;letter-spacing:.24em;min-width:0}
+input[type=url]{letter-spacing:0;font-size:1rem}
+a{color:#8beee0;text-underline-offset:.19rem}
+button,a.btn{background:#70e9d7;color:#06262b;cursor:pointer;font-weight:620;text-align:center;text-decoration:none}
+button:hover,a.btn:hover{background:#adf4e9}
+:focus-visible{outline:3px solid #b2f1fc;outline-offset:3px}
+form button{margin-top:.95rem}
+.row button,.row a.btn{width:auto;min-height:2.6rem;font-size:.9rem;padding:.58rem .8rem}
+button:disabled{cursor:wait;opacity:.68}
+footer{gap:.8rem;margin-top:1.3rem;justify-content:space-between;flex-wrap:wrap;font-size:.87rem;color:#adc3d6}
+#status{font-size:.94rem}
+#status:empty{display:none}
+#status[data-error]{color:#ffc9b2}
+#lock{margin-top:1rem;background:#122c42;border-color:#3e607b;color:#e6f6ff}
+#lock:hover{background:#203c55}
+@media(max-width:420px){.row{display:grid;grid-template-columns:auto 1fr}.row button,.row a.btn{grid-column:1/-1;width:100%}header{font-size:1.18rem}header small{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header><svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M5 2v30M27 2v30" stroke="#6bcfbf" stroke-width="1.5"/><path d="M3 7h26M3 17h26M3 27h26" stroke="#7decdc" stroke-width="5" stroke-linecap="round"/></svg><span>SemiGloss <b>3D</b></span><small>V2 · CIP 1.0</small></header>
+<article>
+<h1>Team downloads</h1>
+<p id="intro">Enter the team password to download the viewer or field guide. No account is required.</p>
+<section aria-label="Downloads">
+<div class="row"><svg width="26" height="29" viewBox="0 0 26 29" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 7 13 1 24 7 13 13Z M2 14 13 20 24 14 M2 21 13 27 24 21"/></svg><span><b>Offline viewer</b><small>ZIP · 3.4 MB · 18 studies</small></span><button data-file="viewer" hidden aria-label="Download offline viewer">Download</button></div>
+<div class="row"><svg width="26" height="29" viewBox="0 0 26 29" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h11l6 6v19H5z M16 2v7h6M9 14h9M9 19h9"/></svg><span><b>Field guide</b><small>PDF · 6.4 MB · 27 pages</small></span><button data-file="guide" hidden aria-label="Download field guide">Download</button></div>
+</section>
+<form id="open" method="post" hidden>
+<div id="link-entry" hidden><label for="invite">Complete download link</label><input type="url" id="invite" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="300" placeholder="Paste the link with its ending"><br></div>
+<label for="pin">Team password</label>
+<input id="pin" type="password" autocomplete="current-password" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" required>
+<button id="go" type="submit">Unlock downloads</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<button id="lock" type="button" hidden>Lock downloads</button>
+<noscript><p>Please enable JavaScript or use the <a href="https://semigloss-v2-access.zzracing1210.chatgpt.site/download">standard download page</a>.</p></noscript>
+</article>
+<footer><span>For invited colleagues</span><a href="https://semigloss-v2-access.zzracing1210.chatgpt.site/download" rel="noreferrer">Standard downloads</a></footer>
+</main>
+<script>'use strict';
+(() => {
+  const release={"salt":"UbbrWrV9sn+O3X1Ll/3FCw==","wrapped":"JYWmsZ3o3pE5HrxnhMpq8Rh7QZTvJHnh2e1msU4oObN7B05xzZ+iuxtE6QBtZXanP6Jon8RzIwoLfAdd","files":{"viewer":{"name":"SemiGloss-V2-CIP-Offline.zip","type":"application/zip","size":3428174,"hash":"9dd8474bb20201e258650e358fc13f2d89929fa30e15d2ac4cdcbf2eaa14e044","object":"viewer-8e2c6e886c8f6c8b14b4.bin"},"guide":{"name":"SemiGloss-V2-CIP-Field-Guide.pdf","type":"application/pdf","size":6406372,"hash":"fdb9a76b70dc3bfebb6e9fc3ab16ce5dc8fe87789e601ba1b6d102ca47447341","object":"guide-77e73911aef65441f5e7.bin"}}};
+  const $=id=>document.getElementById(id);
+  const controls=Array.from(document.querySelectorAll('button[data-file]'));
+  const notice=(message,error=false)=>{
+    $('status').textContent=message;
+    $('status').toggleAttribute('data-error',error);
+  };
+  const parseGrant=link=>{
+    try{
+      const u=new URL(link.trim());
+      return u.origin===location.origin&&u.pathname===location.pathname&&/^#[a-zA-Z0-9_-]{22}$/.test(u.hash) ? u.hash.slice(1) : '';
+    }catch{return ''}
+  };
+  const decode=txt=>Uint8Array.from(atob(txt),x=>x.charCodeAt(0));
+  const enc=txt=>new TextEncoder().encode(txt);
+  const aes=key=>crypto.subtle.importKey('raw',key,'AES-GCM',false,['decrypt']);
+  const open=(key,cipher,label)=>crypto.subtle.decrypt({name:'AES-GCM',iv:cipher.slice(0,12),additionalData:enc(label)},key,cipher.slice(12));
+  const urls=new Set();
+  let access,expiry=0,revision=0;
+  function lock(){
+    ++revision;
+    access=null;
+    clearTimeout(expiry);
+    $('open').reset();
+    for(const u of urls)URL.revokeObjectURL(u);
+    urls.clear();
+    $('open').hidden=!window.crypto?.subtle;
+    $('lock').hidden=true;
+    $('go').disabled=false;
+    $('go').textContent='Unlock downloads';
+    for (const b of controls){
+      b.hidden=true;b.disabled=false;b.textContent='Download';
+    }
+    $('link-entry').hidden=!!parseGrant(location.href);
+    $('invite').required=!$('link-entry').hidden;
+    $('intro').textContent=$('link-entry').hidden?'Enter the team password to download the viewer or field guide. No account is required.':'Paste the complete download link, including the part after #, or use Standard downloads below.';
+    notice($('open').hidden?'This browser does not support secure decryption. Use Standard downloads below.':'',$('open').hidden);
+  }
+  $('open').addEventListener('submit',async event=>{
+    event.preventDefault();
+    if ($('go').disabled) return;
+    const grant=parseGrant(location.href)||parseGrant($('invite').value);
+    const pin=$('pin').value;
+    $('pin').value='';
+    if(!grant||!/^[0-9]{6}$/.test(pin))return notice('Check the invitation link and six-digit password.',true);
+    const version=++revision;
+    $('go').disabled=true;$('go').textContent='Checking…';notice('');
+    try {
+      const raw=await crypto.subtle.importKey('raw',enc(grant+'.'+pin),'PBKDF2',false,['deriveKey']);
+      const pass=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:decode(release.salt),iterations:600000},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+      const secret=new Uint8Array(await open(pass,decode(release.wrapped),'SemiGloss-CIP-files-v1'));
+      const session=await aes(secret);secret.fill(0);
+      if(version!==revision)return;
+      access=session;
+      $('open').reset();$('open').hidden=true;$('lock').hidden=false;
+      for (const b of controls)b.hidden=false;
+      $('intro').textContent='Use the team password to open either file. Extract the ZIP and open START-HERE.html in a browser.';
+      controls[0].focus();
+      expiry=setTimeout(lock,15*60*1000);
+    }catch {
+      if(version===revision)notice('The files stayed locked. Check the password and complete download link.',true);
+    }finally{
+      if(version===revision){$('go').disabled=false;$('go').textContent='Unlock downloads'}
+    }
+  });
+  for(const button of controls)button.addEventListener('click',async()=>{
+    if(!access||button.disabled)return;
+    const version=revision,file=release.files[button.dataset.file];
+    const key=access;
+    button.disabled=true;button.textContent='Preparing…';notice('Checking the download…');
+    try{
+      const r=await fetch('./'+file.object,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+      if(!r.ok)throw Error();
+      const packet=new Uint8Array(await r.arrayBuffer());
+      if(packet.byteLength!==file.size+28)throw Error();
+      const data=await open(key,packet,file.name);
+      const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
+      if(data.byteLength!==file.size||digest!==file.hash)throw Error();
+      if(revision!==version)return;
+      const u=URL.createObjectURL(new Blob([data],{type:file.type}));
+      urls.add(u);
+      const a=document.createElement('a');
+      a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();
+      setTimeout(()=>{URL.revokeObjectURL(u);urls.delete(u)},120000);
+      notice('Download requested. Look for '+file.name+' in your browser’s downloads.');
+    }catch{
+      if(version===revision)notice('The download could not be verified. Retry or use Standard downloads below.',true);
+    }finally{
+      if(version===revision){button.disabled=false;button.textContent='Download'}
+    }
+  });
+  $('lock').addEventListener('click',lock);
+  addEventListener('pagehide',lock);addEventListener('hashchange',lock);lock();
+})();
+</script>
+</body>
+</html>
